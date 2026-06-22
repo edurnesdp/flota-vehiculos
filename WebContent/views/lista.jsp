@@ -15,6 +15,7 @@
         <th>Matrícula</th>
         <th>Marca</th>
         <th>Modelo</th>
+        <th>Acciones</th>
     </tr>
 
 <%
@@ -27,6 +28,12 @@
         <td><%= v.getMatricula() %></td>
         <td><%= v.getMarca() %></td>
         <td><%= v.getModelo() %></td>
+        <td>
+            <a href="../VehiculoServlet?accion=eliminar&matricula=<%= v.getMatricula() %>">Eliminar</a>
+        </td>
+        <td>
+            <a href="../VehiculoServlet?accion=editar&matricula=<%= v.getMatricula() %>">Editar</a>
+        </td>
     </tr>
 <%
         }

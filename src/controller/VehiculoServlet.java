@@ -51,55 +51,21 @@ protected void doPost(HttpServletRequest request, HttpServletResponse response)
 
     String accion = request.getParameter("accion");
     
+    Vehiculo v = new Vehiculo();
+    v.setMatricula(request.getParameter("matricula"));
+    v.setMarca(request.getParameter("marca"));
+    v.setModelo(request.getParameter("modelo"));
+    v.setAnio(Integer.parseInt(request.getParameter("anio")));
+    v.setCombustible(request.getParameter("combustible"));
+    v.setKilometraje(Integer.parseInt(request.getParameter("kilometraje")));  
+    v.setEstado(request.getParameter("estado"));    
+    v.setFechaRevision(request.getParameter("fechaRevision"));
+    v.setConductor(request.getParameter("conductor"));
     
     if (accion != null && accion.equals("actualizar")) {
-
-        Vehiculo v = new Vehiculo();
-        String matricula = request.getParameter("matricula");
-        String marca = request.getParameter("marca");
-        String modelo = request.getParameter("modelo");
-        int anio = Integer.parseInt(request.getParameter("anio"));
-        String combustible = request.getParameter("combustible");
-        int kilometraje = Integer.parseInt(request.getParameter("kilometraje"));
-        String estado = request.getParameter("estado");
-        String fechaRevision = request.getParameter("fechaRevision");
-        String conductor = request.getParameter("conductor");
-   
-        v.setMatricula(matricula);
-    v.setMarca(marca);
-    v.setModelo(modelo);
-    v.setAnio(anio);
-    v.setCombustible(combustible);
-    v.setKilometraje(kilometraje);  
-    v.setEstado(estado);    
-    v.setFechaRevision(fechaRevision);
-    v.setConductor(conductor);
-    dao.actualizar(v);
-
-
-        } else     {
-
-    String matricula = request.getParameter("matricula");
-    String marca = request.getParameter("marca");
-    String modelo = request.getParameter("modelo");
-    int anio = Integer.parseInt(request.getParameter("anio"));
-    String combustible = request.getParameter("combustible");
-    int kilometraje = Integer.parseInt(request.getParameter("kilometraje"));
-    String estado = request.getParameter("estado");
-    String fechaRevision = request.getParameter("fechaRevision");
-    String conductor = request.getParameter("conductor");
-    Vehiculo v = new Vehiculo();
-    v.setMatricula(matricula);
-    v.setMarca(marca);
-    v.setModelo(modelo);
-    v.setAnio(anio);
-    v.setCombustible(combustible);
-    v.setKilometraje(kilometraje);  
-    v.setEstado(estado);    
-    v.setFechaRevision(fechaRevision);
-    v.setConductor(conductor);
-
-    dao.insertar(v);
+        dao.actualizar(v);
+    } else {
+        dao.insertar(v);
 
     response.sendRedirect("VehiculoServlet");
 
